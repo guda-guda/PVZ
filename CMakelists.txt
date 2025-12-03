@@ -1,0 +1,35 @@
+cmake_minimum_required(VERSION 3.16)
+project(PVZ2 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+set(EASYX_INC ${CMAKE_SOURCE_DIR}/inc)
+set(EASYX_LIB_DIR ${CMAKE_SOURCE_DIR}/lib/lib64)
+
+set(SOURCES
+    src/main.cpp
+    src/Plant_manager.cpp
+    src/Resources.cpp
+    src/tools.cpp
+    src/vector2.cpp
+    src/Zomby_manager.cpp
+    src/compat_iob.cpp
+)
+
+add_executable(PVZ2 ${SOURCES})
+
+target_include_directories(PVZ2 PRIVATE ${EASYX_INC})
+target_link_directories(PVZ2 PRIVATE ${EASYX_LIB_DIR})
+target_link_libraries(PVZ2 PRIVATE easyx winmm gdi32 msimg32 gdiplus)
+target_link_options(PVZ2 PRIVATE -static-libstdc++ -static-libgcc)
+
+add_custom_command(TARGET PVZ2 POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+            ${CMAKE_SOURCE_DIR}/res
+            $<TARGET_FILE_DIR:PVZ2>/res
+)
+
+# Uncomment if you prefer the wide-char EasyX build:
+# target_link_libraries(PVZ2 PRIVATE easyxw winmm gdi32 msimg32)
