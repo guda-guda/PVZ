@@ -58,6 +58,8 @@ bool PlantManager::addPlant(int typeID,int row,int col){
         default:
             return false; //未知植物类型
     }
+    newPlant->setBulletManager(bulletMgr);
+    newPlant->setSunshineManager(sunMgr);
     plants[row][col] = newPlant;
     return true;
 }

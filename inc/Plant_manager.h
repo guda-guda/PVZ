@@ -13,6 +13,8 @@ public:
     static const int PLANT_COUNT = UNATION_PLANT_COUNT + ACTIONABLE_PLANT_COUNT;
     int plantCost[PLANT_COUNT];
     std::map<int, int> needSunshine;
+    BulletManager*   bulletMgr;
+    SunshineManager* sunMgr;
     
     PlantManager();
     ~PlantManager();
@@ -26,6 +28,10 @@ public:
     void updatePlants();
     //绘制所有植物
     void drawPlants();
+    void setManagers(BulletManager* bm,SunshineManager* sm){
+        bulletMgr = bm;
+        sunMgr    = sm;
+    };
 private:
     Plant* plants[ROWS][COLS];
 };

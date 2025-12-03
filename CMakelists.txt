@@ -21,6 +21,7 @@ set(SOURCES
     src/Renderer.cpp
     src/Resources.cpp
     src/compat_iob.cpp
+    src/Scenes.cpp
 )
 
 add_executable(PVZ2 ${SOURCES})

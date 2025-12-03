@@ -9,6 +9,8 @@ public:
     SunshineBall balls[MAX_SUN];
 
     void reset();
+    int allocSlot();
+    void spawnSunFromPlant(int x, int y, int plantH);
     void spawnRandomSun();
     void updateSuns(int& sunshine);
     void drawSuns();

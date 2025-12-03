@@ -17,7 +17,8 @@ void Game::init(){
     //打开音乐
     mciSendString(TEXT("open res/audio/Look_up_at_the_Sky.mp3 alias mySound"), NULL, 0, 0);
     mciSendString(TEXT("open res/audio/Faster.mp3 alias Faster"), NULL, 0, 0);
-
+    
+    plantManager.setManagers(&bulletManager, &sunshineManager);
     srand((unsigned)time(NULL));
     initgraph(WIN_WIDTH, WIN_HEIGHT, 1);
     LOGFONT f;

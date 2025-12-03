@@ -11,4 +11,5 @@ public:
     void reset();
     void updateBullets();
     void drawBullets();
+    void spawnBullet(int row, int startX, int startY, int damage);
 };

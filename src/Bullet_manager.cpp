@@ -31,3 +31,20 @@ void BulletManager::drawBullets() {
         }
         }
 }
+//生成新子弹
+void BulletManager::spawnBullet(int row, int startX, int startY, int damage) {
+     for (int k = 0; k < MAX_BULLETS; ++k) {
+        if (!bullets[k].used) {
+            bullets[k].used      = true;
+            bullets[k].row       = row;
+            bullets[k].x         = startX;
+            bullets[k].y         = startY;
+            bullets[k].speed     = 6;
+            bullets[k].blast     = false;
+            bullets[k].frameIndex= 0;
+            bullets[k].damage    = damage;
+            mciSendStringA("play res/audio/shoop.mp3", NULL, 0, NULL);
+            break;
+        }
+    }
+}
