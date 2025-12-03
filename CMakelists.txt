@@ -10,11 +10,16 @@ set(EASYX_LIB_DIR ${CMAKE_SOURCE_DIR}/lib/lib64)
 
 set(SOURCES
     src/main.cpp
+    src/Game.cpp
     src/Plant_manager.cpp
-    src/Resources.cpp
+    src/Bullet_manager.cpp
+    src/InputController.cpp
+    src/Zomby_manager.cpp
     src/tools.cpp
     src/vector2.cpp
-    src/Zomby_manager.cpp
+    src/Sunshine_manager.cpp
+    src/Renderer.cpp
+    src/Resources.cpp
     src/compat_iob.cpp
 )
 

@@ -2,6 +2,7 @@
 #include "plant.h"
 #include "Resources.h"
 #include <graphics.h>
+#include <map>
 
 // 植物管理类
 class PlantManager{
@@ -9,6 +10,9 @@ public:
     //地图棋盘大小
     static const int ROWS = 3;
     static const int COLS = 9;
+    static const int PLANT_COUNT = UNATION_PLANT_COUNT + ACTIONABLE_PLANT_COUNT;
+    int plantCost[PLANT_COUNT];
+    std::map<int, int> needSunshine;
     
     PlantManager();
     ~PlantManager();

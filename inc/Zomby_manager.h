@@ -3,6 +3,7 @@
 #include "tools.h"
 #include "Resources.h"
 #include "Plant_manager.h"
+#include "GameState.h"
 #include <graphics.h>
 #include <vector>
 #include <cstdlib>
@@ -26,8 +27,8 @@ public:
         }
         zombies.clear();
     }
-    void spawnZombies();
-    void updateZombies();
+    void spawnZombies(GameState& gameState, int& killCount);
+    void updateZombies(GameState& gameState, int& killCount);
     void drawZombies();
     void checkCollisionWithPlants(PlantManager& plantManager);
     void checkCollisionWithBullets(Bullet bullets[], int bulletCount);

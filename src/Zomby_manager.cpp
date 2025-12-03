@@ -1,16 +1,6 @@
 #include "Zomby_manager.h"
-#include "Plant_manager.h"
-
-extern int gameStatus;
-extern int killCount;
-
-constexpr int GAME_GOING = 0;
-constexpr int GAME_WIN = 1;
-constexpr int GAME_FAIL = 2;
-
 // Spawn zombies
-void ZombieManager::spawnZombies(){
-    if(gameStatus != GAME_GOING) return;
+void ZombieManager::spawnZombies(GameState& gameState, int& killCount){
     static int spawnInterval = 700; // spawn interval
     static int totalSpawned = 0;
 
@@ -66,11 +56,11 @@ void ZombieManager::spawnZombies(){
 }
 
 // Update zombies
-void ZombieManager::updateZombies(){
+void ZombieManager::updateZombies(GameState& gameState, int& killCount){
     for(auto it = zombies.begin();it != zombies.end();){
         (*it)->update();
         if((*it)->x < -50 && !(*it)->isDead){
-            gameStatus = GAME_FAIL;
+            gameState.gameStatus = FAIL;
         }
         if((*it)->toDelete){
             if((*it)->isDead){
@@ -83,8 +73,8 @@ void ZombieManager::updateZombies(){
         }
     }
     // simple win condition: 达到既定击杀数即胜利
-    if(killCount >= 30 && gameStatus == GAME_GOING){
-        gameStatus = GAME_WIN;
+    if(killCount >= 30 && gameState.gameStatus == GOING){
+        gameState.gameStatus = WIN;
     }
 }
 

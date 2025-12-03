@@ -6,6 +6,12 @@ PlantManager::PlantManager(){
             plants[r][c] = nullptr;
         }
     }
+    for(int i= 0 ;i < PLANT_COUNT;++i){
+        plantCost[i] = 0;
+    }
+    needSunshine[WAN_DOU] = 100;
+    needSunshine[XIANG_RI_KUI] = 50;
+    needSunshine[UNATION_PLANT_COUNT + SHI_REN_HUA] = 150;
 }
 
 PlantManager::~PlantManager(){

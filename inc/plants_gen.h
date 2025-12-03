@@ -26,7 +26,7 @@ public:
     bool used;
     int timer;
     float xoff, yoff;
-    float t;
+    float t; 
     vector2 p1, p2, p3, p4;
     vector2 pCur;
     float speed;
