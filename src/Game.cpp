@@ -71,15 +71,14 @@ void Game::collisionCheck(){
     zombieManager.checkCollisionWithPlants(plantManager);
 }
 
+
 void Game::update(){
     sunshineManager.spawnRandomSun();    
     sunshineManager.updateSuns(gameState.sunshine);
-    
     plantManager.updatePlants();
     zombieManager.spawnZombies(gameState, gameState.killCount);
     zombieManager.updateZombies(gameState, gameState.killCount);
     bulletManager.updateBullets();
-
     collisionCheck();
 }
 
