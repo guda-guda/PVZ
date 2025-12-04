@@ -62,15 +62,15 @@ class Zm {
 // Normal zombie
 class NormalZm : public Zm {
   public:
-    NormalZm(int r) : Zm(r, ZM_NORMAL, 100, 0.35f, 3) {}
+    NormalZm(int r) : Zm(r, ZM_NORMAL, 100, 1.0f, 3) {}
 };
 // Conehead zombie
 class ConeHeadZm : public Zm {
   public:
-    ConeHeadZm(int r) : Zm(r, ZM_CONEHEAD, 150, 0.3f, 3) {}
+    ConeHeadZm(int r) : Zm(r, ZM_CONEHEAD, 150, 1.0f, 3) {}
 };
 // Buckethead zombie
 class BucketZm : public Zm {
   public:
-    BucketZm(int r) : Zm(r, ZM_BUCKET, 300, 0.25f, 3) {}
+    BucketZm(int r) : Zm(r, ZM_BUCKET, 300, 1.0f, 3) {}
 };

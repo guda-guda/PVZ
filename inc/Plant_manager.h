@@ -16,7 +16,7 @@ class PlantManager {
     static const int   COLS        = 9;
     static const int   PLANT_COUNT = UNATION_PLANT_COUNT + ACTIONABLE_PLANT_COUNT;
     int                plantCost[PLANT_COUNT];
-    std::map<int, int> needSunshine;
+    std::map<int, int> needSunshine;  //植物类型对应的阳光需求
     BulletManager     *bulletMgr;
     SunshineManager   *sunMgr;
 
@@ -36,7 +36,7 @@ class PlantManager {
         bulletMgr = bm;
         sunMgr    = sm;
     };
-
+    void reset();
   private:
     Plant *plants[ROWS][COLS];
 };

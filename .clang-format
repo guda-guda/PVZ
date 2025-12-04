@@ -23,12 +23,10 @@ IncludeBlocks: Regroup
 PointerAlignment: Right
 ReferenceAlignment: Right
 
-# 不要乱动宏里太多东西
 AllowShortIfStatementsOnASingleLine: false
 BinPackArguments: false
 BinPackParameters: false
 
-# 【新增】不要帮我自动“重排注释里的文字”，避免把中文注释拆得乱七八糟
 ReflowComments: false
 
 # 【可选】短小函数的风格：只有完全空函数允许写成一行

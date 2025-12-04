@@ -30,7 +30,11 @@ class Game {
     void init();
     void update();
     void collisionCheck();
-    bool checkGameOver();
+
+    enum class RoundResult { Restart,BackToMenu,Exit};
+    RoundResult runOneRound();
+    RoundResult showGameOverMenu(bool win);
+    void resertRoundState();
 
     Renderer        renderer;
     GameState       gameState;

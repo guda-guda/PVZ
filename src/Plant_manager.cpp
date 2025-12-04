@@ -104,3 +104,12 @@ void PlantManager::drawPlants() {
         }
     }
 }
+
+void PlantManager::reset() {
+    for (int r = 0; r < ROWS; ++r) {
+        for (int c = 0; c < COLS; ++c) {
+            delete plants[r][c];
+            plants[r][c] = nullptr;
+        }
+    }
+}
