@@ -4,6 +4,9 @@
 #include <graphics.h>
 #include <map>
 
+class BulletManager;
+class SunshineManager;
+
 // 植物管理类
 class PlantManager{
 public:

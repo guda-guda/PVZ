@@ -1,6 +1,7 @@
 #pragma once
 #include "plants_gen.h"
 #include "Resources.h"
+#include "tools.h"
 #include <graphics.h>
 #include <algorithm>
 class BulletManager {

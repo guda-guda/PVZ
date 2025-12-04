@@ -24,10 +24,13 @@ void BulletManager::updateBullets() {
 //绘制子弹
 void BulletManager::drawBullets() {
     for (auto& b : bullets) {
+        if (!b.used) continue;
+        
         if (b.blast) {
-            putimage(b.x, b.y, &imgBulletBlast[std::min(b.frameIndex, 5)]);
+            int idx = std::min(b.frameIndex, 5);
+            putimagePNG(b.x, b.y, &imgBulletBlast[idx]);
         } else {
-            putimage(b.x, b.y, &imgBulletNormal);
+            putimagePNG(b.x, b.y, &imgBulletNormal);
         }
         }
 }

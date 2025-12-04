@@ -1,6 +1,8 @@
 #pragma once
 #include "plants_gen.h"
-#include "Plant_manager.h"
+#include "vector2.h"
+#include "Resources.h"
+#include "tools.h"
 #include <graphics.h>
 
 class SunshineManager {

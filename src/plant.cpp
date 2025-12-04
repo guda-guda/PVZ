@@ -121,3 +121,104 @@ void Sunflower::update() {
         createSun();
     }
 }
+// ====== Chomper (食人花) ======
+void Chomper::update() {
+        ++animTick;
+
+        if (state == CHOMPER_ATTACK) {
+            if (animTick % 4 == 0) {
+                ++frameIndex;
+            }
+            if (frameIndex >= 8) {
+                state       = CHOMPER_DIGEST;
+                frameIndex  = 0;
+                digestTimer = 0;
+                animTick    = 0;
+            }
+            return;
+        }
+
+        if (state == CHOMPER_DIGEST) {
+            if (animTick % 5 == 0) {
+                frameIndex = (frameIndex + 1) % 6;
+            }
+            ++digestTimer;
+            if (digestTimer > 1000) {
+                digestTimer = 0;
+                state       = CHOMPER_IDLE;
+                frameIndex  = 0;
+                animTick    = 0;
+            }
+            return;
+        }
+
+        // idle
+        if (animTick % 4 == 0) {
+            frameIndex = (frameIndex + 1) % 13;
+        }
+    }
+
+bool Chomper::interactWithZombie(Zm* zm) {
+        if (state != CHOMPER_IDLE) {
+            return false;
+        }
+
+        int dist = zm->x - (this->x + 20); // 咬合点靠近嘴部
+        if (dist > -40 && dist < 90) {
+            mciSendStringA("play res/chomper_bite.mp3", NULL, 0, NULL);
+
+            zm->blood    = 0;
+            zm->isDead   = true;
+            zm->isEating = false;
+            zm->frameIndex = 0;
+            zm->animTick   = 0;
+
+            state       = CHOMPER_ATTACK;
+            frameIndex  = 0;
+            animTick    = 0;
+            digestTimer = 0;
+
+            return true;
+        }
+        return false;
+}
+
+IMAGE* Chomper::getCurrentImage() {
+        extern IMAGE* imgPlant[UNATION_PLANT_COUNT + ACTIONABLE_PLANT_COUNT][20];
+        extern IMAGE  imgChomperAttack[9];
+        extern IMAGE  imgChomperDigest[6];
+        extern int    plantFrames[UNATION_PLANT_COUNT + ACTIONABLE_PLANT_COUNT];
+
+        if (state == CHOMPER_ATTACK) {
+            int idx = frameIndex;
+            if (idx >= 9) idx = 8;
+            return &imgChomperAttack[idx];
+        }
+        if (state == CHOMPER_DIGEST) {
+            int idx = frameIndex % 6;
+            return &imgChomperDigest[idx];
+        }
+
+        // idle
+        int count = plantFrames[type] > 0 ? plantFrames[type] : 13;
+        int idx   = frameIndex % count;
+        IMAGE* img = imgPlant[type][idx];
+        return img ? img : Plant::getCurrentImage();
+}
+
+void Chomper::getDrawOffset(int& dx, int& dy) {
+        extern IMAGE* imgPlant[UNATION_PLANT_COUNT + ACTIONABLE_PLANT_COUNT][20];
+
+        IMAGE* idle = imgPlant[type][0];
+        IMAGE* cur  = getCurrentImage();
+        dx = 0; dy = 0;
+        if (idle && cur) {
+            int idleW = idle->getwidth();
+            int idleH = idle->getheight();
+            int curW  = cur->getwidth();
+            int curH  = cur->getheight();
+            dx = (idleW - curW) / 2;
+            dy = (idleH - curH);
+        }
+}
+
