@@ -2,22 +2,22 @@
 
 Game::Game() {}
 
-void Game::init(){
+void Game::init() {
     loadAllResources();
 
-    gameState.curPlantType = -1;
-    gameState.sunshine = 150;
-    gameState.killCount = 0;
-    gameState.zmCount = 0;
-    gameState.gameStatus = GOING;
+    gameState.curPlantType   = -1;
+    gameState.sunshine       = 150;
+    gameState.killCount      = 0;
+    gameState.zmCount        = 0;
+    gameState.gameStatus     = GOING;
     gameState.shovelSelected = false;
-    gameState.mouseX = 0;
-    gameState.mouseY = 0;
+    gameState.mouseX         = 0;
+    gameState.mouseY         = 0;
 
     //打开音乐
     mciSendString(TEXT("open res/audio/Look_up_at_the_Sky.mp3 alias mySound"), NULL, 0, 0);
     mciSendString(TEXT("open res/audio/Faster.mp3 alias Faster"), NULL, 0, 0);
-    
+
     plantManager.setManagers(&bulletManager, &sunshineManager);
     srand((unsigned)time(NULL));
     initgraph(WIN_WIDTH, WIN_HEIGHT, 1);
@@ -32,7 +32,7 @@ void Game::init(){
     setcolor(BLACK);
 }
 
-void Game::run(){
+void Game::run() {
     init();
 
     //开场场景
@@ -40,17 +40,16 @@ void Game::run(){
     playIntroScene();
     playCardsDrop();
 
-    int timer = 0;
-    bool flag = true;
+    int  timer = 0;
+    bool flag  = true;
 
-    while (true)
-    {
+    while (true) {
         input.handleInput(gameState, plantManager, sunshineManager);
         //简单的定时器实现固定帧率
         timer += getDelay();
-        if (timer > 16) {       
+        if (timer > 16) {
             //大约60FPS
-            flag = true;
+            flag  = true;
             timer = 0;
         }
         if (flag) {
@@ -66,14 +65,13 @@ void Game::run(){
     system("pause");
 }
 
-void Game::collisionCheck(){
+void Game::collisionCheck() {
     zombieManager.checkCollisionWithBullets(bulletManager.bullets, BulletManager::MAX_BULLETS);
     zombieManager.checkCollisionWithPlants(plantManager);
 }
 
-
-void Game::update(){
-    sunshineManager.spawnRandomSun();    
+void Game::update() {
+    sunshineManager.spawnRandomSun();
     sunshineManager.updateSuns(gameState.sunshine);
     plantManager.updatePlants();
     zombieManager.spawnZombies(gameState, gameState.killCount);
@@ -82,14 +80,14 @@ void Game::update(){
     collisionCheck();
 }
 
-bool Game::checkGameOver(){
+bool Game::checkGameOver() {
     if (gameState.gameStatus == WIN) {
         Sleep(2000);
         loadimage(&imgBackground, TEXT("res/win2.png"));
         mciSendString(TEXT("play res/win.mp3"), NULL, 0, 0);
         mciSendString(TEXT("stop Faster"), NULL, 0, 0);
         return true;
-    }else if (gameState.gameStatus == FAIL) {
+    } else if (gameState.gameStatus == FAIL) {
         Sleep(2000);
         loadimage(&imgBackground, TEXT("res/fail2.png"));
         mciSendString(TEXT("play res/lose.mp3"), NULL, 0, 0);

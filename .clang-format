@@ -1,0 +1,35 @@
+BasedOnStyle: LLVM
+Language: Cpp
+
+# 基本缩进 & 风格
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+BreakBeforeBraces: Attach
+ColumnLimit: 120
+
+# 命名空间、函数等
+NamespaceIndentation: All
+AlignAfterOpenBracket: Align
+AlignOperands: true
+AlignConsecutiveAssignments: true
+AlignConsecutiveDeclarations: true
+
+# include 排序（按字母）
+SortIncludes: true
+IncludeBlocks: Regroup
+
+# 指针/引用写法：int* p; / int& r;
+PointerAlignment: Right
+ReferenceAlignment: Right
+
+# 不要乱动宏里太多东西
+AllowShortIfStatementsOnASingleLine: false
+BinPackArguments: false
+BinPackParameters: false
+
+# 【新增】不要帮我自动“重排注释里的文字”，避免把中文注释拆得乱七八糟
+ReflowComments: false
+
+# 【可选】短小函数的风格：只有完全空函数允许写成一行
+AllowShortFunctionsOnASingleLine: Empty

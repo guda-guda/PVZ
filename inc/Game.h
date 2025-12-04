@@ -1,40 +1,42 @@
 #pragma once
-#include <stdio.h>
-#include <math.h>
-#include <graphics.h>
-#include <time.h>
-#include <mmsystem.h>
-#include <map>
-#include <string>
-#include <tchar.h>
-#include "tools.h"
-#include "Resources.h"
-#include "Plant_manager.h"
-#include "Zomby_manager.h"
-#include "Sunshine_manager.h"
 #include "Bullet_manager.h"
 #include "GameState.h"
 #include "InputController.h"
+#include "Plant_manager.h"
 #include "Renderer.h"
+#include "Resources.h"
 #include "Scenes.h"
+#include "Sunshine_manager.h"
+#include "Zomby_manager.h"
+#include "tools.h"
 #include "vector2.h"
+
+#include <graphics.h>
+#include <map>
+#include <math.h>
+#include <mmsystem.h>
+#include <stdio.h>
+#include <string>
+#include <tchar.h>
+#include <time.h>
 using namespace std;
 
 class Game {
-public:
+  public:
     Game();
     void run();
-private:
+
+  private:
     void init();
     void update();
     void collisionCheck();
     bool checkGameOver();
 
-    Renderer renderer;
-    GameState gameState;
-    PlantManager plantManager;
-    ZombieManager zombieManager;
+    Renderer        renderer;
+    GameState       gameState;
+    PlantManager    plantManager;
+    ZombieManager   zombieManager;
     SunshineManager sunshineManager;
-    BulletManager bulletManager;
+    BulletManager   bulletManager;
     InputController input;
 };

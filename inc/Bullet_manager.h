@@ -1,13 +1,14 @@
 #pragma once
-#include "plants_gen.h"
 #include "Resources.h"
+#include "plants_gen.h"
 #include "tools.h"
-#include <graphics.h>
+
 #include <algorithm>
+#include <graphics.h>
 class BulletManager {
-public:
+  public:
     static const int MAX_BULLETS = 40;
-    Bullet bullets[MAX_BULLETS];
+    Bullet           bullets[MAX_BULLETS];
 
     void reset();
     void updateBullets();
