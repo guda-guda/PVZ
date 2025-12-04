@@ -91,6 +91,9 @@ void ZombieManager::drawZombies() {
         int dCount = zmDeadFrames[type] > 0 ? zmDeadFrames[type] : 20;
         int eCount = zmEatFrames[type] > 0 ? zmEatFrames[type] : 21;
         int sCount = zmStandFrames[type] > 0 ? zmStandFrames[type] : 11;
+        if(wCount<=0 || dCount<=0 || eCount<=0 || sCount<=0){
+            continue;
+        }
         if (z->isDead) {
             img = &imgZmDead[type][z->frameIndex % dCount];
         } else if (z->isEating) {

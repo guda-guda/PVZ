@@ -131,7 +131,7 @@ void Chomper::update() {
             frameIndex = (frameIndex + 1) % 6;
         }
         ++digestTimer;
-        if (digestTimer > 1000) {
+        if (digestTimer > 600) {
             digestTimer = 0;
             state       = CHOMPER_IDLE;
             frameIndex  = 0;
@@ -160,6 +160,7 @@ bool Chomper::interactWithZombie(Zm *zm) {
         zm->isEating   = false;
         zm->frameIndex = 0;
         zm->animTick   = 0;
+        zm->toDelete   = true;
 
         state       = CHOMPER_ATTACK;
         frameIndex  = 0;

@@ -160,6 +160,11 @@ void loadAllResources() {
             for (int i = last + 1; i < max; ++i) {
                 arr[i] = arr[last];
             }
+        }else if(last < 0){
+            for(int i=0;i<max;++i){
+                memset(&arr[i],0,sizeof(IMAGE));
+            }
+            return 0;
         }
 
         return (last >= 0) ? (last + 1) : 0; // 返回实际帧数
